@@ -12,7 +12,13 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#e8ecff;--dim:#9aa3c7;--acc:#ffd23f;--acc2:#39d0ff;--panel:#12162e;--line:#2a3060}
-body{background:#07091a;color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;min-height:100vh;background-image:radial-gradient(900px 500px at 20% -10%,#1d2560 0,transparent 60%),radial-gradient(800px 500px at 90% 0,#3a1450 0,transparent 55%)}
+body{background:#07091a url("assets/bg.webp") center/cover fixed no-repeat;color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#05060fb8,#05060f66 40%,#05060fd9);pointer-events:none;z-index:0}
+#sparkles{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1}
+.ico{width:22px;height:22px;object-fit:contain;vertical-align:-5px}
+.ico-lg{width:44px;height:44px;object-fit:contain}
+.glass{background:#12162eb8!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 a{color:var(--acc2)}
 .wrap{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 0 10px}
@@ -20,19 +26,22 @@ header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:s
 .logo span{color:var(--acc)}
 .tag{color:var(--dim);font-size:14px;margin-top:2px}
 .hud{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-family:"Courier New",monospace}
+.pill{background:#12162eb8;backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-family:"Courier New",monospace}
 .pill b{color:var(--acc)}
 button{cursor:pointer;border:1px solid var(--line);background:#1a1f42;color:var(--ink);border-radius:10px;padding:9px 15px;font-size:14px;font-weight:600}
 button:hover{border-color:var(--acc2)}
 button:disabled{opacity:.45;cursor:default}
 .big{background:linear-gradient(180deg,#ffe066,#ffb703);color:#231a00;border:none;font-size:17px;padding:13px 28px;border-radius:12px;box-shadow:0 4px 24px #ffb70355}
 .rail{display:flex;gap:8px;overflow-x:auto;padding:12px 2px;scrollbar-width:thin}
-.eraBtn{flex:0 0 auto;text-align:left;min-width:118px;padding:10px 12px;border-radius:12px;background:var(--panel)}
+.eraBtn{flex:0 0 auto;text-align:left;min-width:132px;padding:10px 12px;border-radius:14px;background:#12162eb8;backdrop-filter:blur(10px);display:flex;gap:9px;align-items:center}
+.eraBtn .eico{width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 3px 6px #000a)}
+.eraBtn .st img{width:20px;height:20px;object-fit:contain}
+.eraBtn .st .off{filter:grayscale(1);opacity:.28}
 .eraBtn .yr{font-family:"Courier New",monospace;font-size:20px;font-weight:bold;color:var(--acc2)}
 .eraBtn .nm{font-size:12px;color:var(--dim);display:block;margin-top:2px}
 .eraBtn.on{border-color:var(--acc);background:#232a5e}
 .eraBtn .st{float:right;font-size:15px}
-.machine{background:#0d1026;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px #0009}
+.machine{background:#0d1026e6;backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px #0009}
 .chrome{display:flex;align-items:center;gap:8px;background:#181d3d;padding:9px 12px;border-bottom:1px solid var(--line);font-family:"Courier New",monospace;font-size:13px}
 .dot{width:11px;height:11px;border-radius:50%}
 .addr{flex:1;background:#0a0d22;border:1px solid var(--line);border-radius:7px;padding:5px 10px;color:#bfe3ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -40,7 +49,7 @@ button:disabled{opacity:.45;cursor:default}
 .loadbar{height:5px;background:#0a0d22}
 .loadbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .25s}
 #stage{min-height:460px;position:relative}
-.fact{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-top:14px;font-size:14.5px;line-height:1.5}
+.fact{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#12162eb8;backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-top:14px;font-size:14.5px;line-height:1.5}
 .fact b{color:var(--acc)}
 .mission{font-family:"Courier New",monospace;font-size:13px;color:#0b0e22;background:var(--acc);border-radius:999px;padding:6px 12px;font-weight:bold;white-space:nowrap}
 .mission.done{background:#51e07a}
@@ -48,7 +57,7 @@ footer{color:var(--dim);font-size:13px;line-height:1.7;margin-top:22px}
 footer h3{color:var(--ink);font-size:14px;margin-bottom:4px}
 /* intro overlay */
 #intro{position:fixed;inset:0;background:#05060fd9;display:flex;align-items:center;justify-content:center;z-index:50;padding:18px}
-.card{background:#10142f;border:1px solid var(--line);border-radius:20px;max-width:560px;width:100%;padding:30px 28px;text-align:center;box-shadow:0 24px 70px #000}
+.card{background:#10142fe8;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;max-width:560px;width:100%;padding:30px 28px;text-align:center;box-shadow:0 24px 70px #000}
 .card h1{font-family:"Courier New",monospace;font-size:clamp(26px,6vw,40px)}
 .card h1 span{color:var(--acc)}
 .card p{color:var(--dim);line-height:1.6;margin:14px 0 20px}
@@ -97,22 +106,31 @@ input[type=text]{padding:9px 11px;border-radius:8px;border:1px solid #888;font-s
 .phone{max-width:380px;margin:0 auto;background:#fff;border:1px solid #ddd;border-radius:26px;overflow:hidden;box-shadow:0 14px 40px #0003}
 #feed{height:380px;overflow-y:auto}
 .fpost{border-bottom:1px solid #eee;padding:12px 14px;font-size:14px;line-height:1.45}
-.fimg{height:150px;border-radius:10px;margin:8px 0;display:flex;align-items:center;justify-content:center;font-size:52px;color:#fff}
+.fimg{height:150px;border-radius:10px;margin:8px 0;display:flex;align-items:center;justify-content:center;color:#fff}
+.fimg img{height:118px;object-fit:contain;filter:drop-shadow(0 8px 14px #0007)}
 .modal{position:fixed;inset:0;background:#05060fd9;display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
 .modal.open{display:flex}
 .modal .card{max-width:680px}
 .modal canvas{max-width:100%;border-radius:12px}
 @media(max-width:560px){.era{padding:18px 14px}.chrome .speed{display:none}}
+.spin{animation:spin 1.1s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shine{position:relative;overflow:hidden}
+.shine::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,#ffffff38 50%,transparent 58%);transform:translateX(-70%);animation:shineSweep 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes shineSweep{0%,55%{transform:translateX(-70%)}90%,100%{transform:translateX(70%)}}
+@media(prefers-reduced-motion:reduce){.spin,.shine::after{animation:none}}
 </style>
 </head>
 <body>
+<canvas id="sparkles"></canvas>
 <div id="intro">
-  <div class="card">
+  <div class="card shine" id="introCard">
+    <img class="ico-lg" src="assets/icons/modem.webp" alt="" style="width:84px;height:84px">
     <h1>REWIND<span>://</span></h1>
     <p>Seven eras. One phone line. Dial into the internet as it actually felt — sign the guestbook, survive the download, dodge the pop-ups, fall into the feed — and collect a stamp from every era to earn your <b>Nostalgia Passport</b>.</p>
     <div id="dialLog">MODEM READY. LINE: FREE.
 Press CONNECT to dial 1995.</div>
-    <button class="big" id="connectBtn">☎ CONNECT</button>
+    <button class="big" id="connectBtn">CONNECT</button>
     <p style="font-size:12.5px;margin:14px 0 0">Sound on for the full handshake. Built for <a href="https://poidh.xyz/base/bounty/1585" target="_blank" rel="noopener">POIDH Bounty #1585</a>.</p>
   </div>
 </div>
@@ -120,13 +138,13 @@ Press CONNECT to dial 1995.</div>
 <div class="wrap" id="wrap" inert>
   <header>
     <div>
-      <div class="logo">REWIND<span>://</span></div>
+      <div class="logo"><img class="ico" src="assets/icons/globe.webp" alt="" style="width:34px;height:34px;vertical-align:-7px"> REWIND<span>://</span></div>
       <div class="tag">The internet nostalgia machine · 1995 → 2016 · do the era, earn the stamp</div>
     </div>
     <div class="hud">
       <span class="pill">STAMPS <b id="stampCount">0/7</b></span>
-      <button id="soundBtn">🔊 Sound</button>
-      <button id="passportBtn">🛂 Passport</button>
+      <button id="soundBtn">SOUND ON</button>
+      <button id="passportBtn"><img class="ico" src="assets/icons/passport.webp" alt=""> Passport</button>
     </div>
   </header>
 
@@ -150,24 +168,27 @@ Press CONNECT to dial 1995.</div>
   <footer>
     <h3>Sources &amp; credits</h3>
     <div id="sources"></div>
-    <p style="margin-top:8px">An original, dependency-free recreation built for <a href="https://poidh.xyz/base/bounty/1585" target="_blank" rel="noopener">POIDH Bounty #1585 — “Build an internet nostalgia machine”</a>. Era interfaces are affectionate parodies drawn with CSS; no original site assets are used. Historical facts link to their sources above.</p>
+    <p style="margin-top:8px">An original recreation built for <a href="https://poidh.xyz/base/bounty/1585" target="_blank" rel="noopener">POIDH Bounty #1585 — “Build an internet nostalgia machine”</a>. Era interfaces are affectionate parodies drawn with CSS; no original site assets are used. Historical facts link to their sources above.</p>
   </footer>
 </div>
 
 <div class="modal" id="passportModal" inert>
   <div class="card">
-    <h1 style="font-size:26px">🛂 Nostalgia Passport</h1>
+    <h1 style="font-size:26px"><img class="ico" src="assets/icons/passport.webp" alt="" style="width:34px;height:34px"> Nostalgia Passport</h1>
     <p id="passportHint"></p>
     <input type="text" id="passportName" placeholder="Your name / handle" maxlength="24" style="width:100%;margin-bottom:12px">
     <canvas id="passportCanvas" width="1200" height="630"></canvas>
     <div style="display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap">
-      <button class="big" id="downloadPassport">⬇ Download PNG</button>
+      <button class="big" id="downloadPassport">Download PNG</button><button id="sharePassport">Share passport</button>
       <button id="closePassport">Close</button>
     </div>
   </div>
 </div>
+<script src="assets/gsap.min.js"></script>
 <script>
 "use strict";
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const G=window.gsap&&!RM?window.gsap:null;
 const $=s=>document.querySelector(s);
 let soundOn=true, AC=null;
 function ac(){ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==="suspended")AC.resume(); return AC; }
@@ -191,89 +212,109 @@ function award(id){
   try{localStorage.setItem("rewind-stamps",JSON.stringify([...stamps]));}catch(e){}
   [...stamps].forEach(id=>{if(!ERAS.some(e=>e.id===id))stamps.delete(id);});
 $("#stampCount").textContent=stamps.size+"/7";
-  const m=$("#mission"); m.textContent="✓ STAMP EARNED — "+stamps.size+"/7"; m.classList.add("done");
+if(G)G.from("#introCard",{y:36,opacity:0,scale:.96,duration:.7,ease:"power3.out"});
+(function sparkles(){
+  if(RM)return; const cv=$("#sparkles"),x=cv.getContext("2d"); let W,H,pts=[];
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+    pts=Array.from({length:Math.min(70,W/14)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,s:Math.random()*.25+.06,o:Math.random()*.5+.15}));}
+  size(); addEventListener("resize",size);
+  (function loop(){ if(!document.hidden){x.clearRect(0,0,W,H);
+    pts.forEach(p=>{p.y-=p.s; if(p.y<-4){p.y=H+4;p.x=Math.random()*W;}
+      x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle="rgba(255,210,110,"+p.o+")";x.fill();});}
+    requestAnimationFrame(loop); })();
+})();
+  const m=$("#mission"); m.textContent="STAMP EARNED — "+stamps.size+"/7"; m.classList.add("done");
   renderRail();
-  if(stamps.size===7) setTimeout(openPassport,700);
+  if(G){G.fromTo(m,{scale:1.7,rotation:-4},{scale:1,rotation:0,duration:.7,ease:"elastic.out(1,.45)"});
+    G.fromTo("#stampCount",{scale:1.8},{scale:1,duration:.5,ease:"back.out(3)"});
+    const star=document.createElement("img");star.src="assets/icons/starbadge.webp";
+    star.style.cssText="position:fixed;left:50%;top:42%;width:110px;z-index:80;pointer-events:none;filter:drop-shadow(0 10px 24px #ffd23f88)";
+    document.body.appendChild(star);
+    G.fromTo(star,{scale:.2,rotation:-30,opacity:0,xPercent:-50,yPercent:-50},{scale:1.15,rotation:8,opacity:1,duration:.45,ease:"back.out(2.5)",onComplete:()=>G.to(star,{y:-90,opacity:0,scale:.85,duration:.6,ease:"power2.in",onComplete:()=>star.remove()})});}
+  if(stamps.size===7) setTimeout(openPassport,900);
 }
+const ERA_ICON={e1995:"guestbook",e1999:"cd",e2003:"speech",e2006:"popup",e2009:"thumbsup",e2012:"laughing",e2016:"smartphone"};
 const ERAS=[
 {id:"e1995",yr:"1995",nm:"Personal homepage",url:"http://www.geocities.com/SiliconValley/1995/",speed:"14.4 kbps",load:2600,
  fact:"<b>1995:</b> GeoCities (founded 1994) let anyone claim a free “homestead” in themed neighborhoods — the personal homepage, complete with hit counter and guestbook, was the original social profile.",
- src:["GeoCities — Wikipedia","https://en.wikipedia.org/wiki/GeoCities"],mission:"MISSION: sign the guestbook"},
+ src:["GeoCities — Wikipedia","https://en.wikipedia.org/wiki/GeoCities"],src2:["Wayback Machine — GeoCities archive","https://web.archive.org/web/*/geocities.com"],mission:"MISSION: sign the guestbook"},
 {id:"e1999",yr:"1999",nm:"The MP3 download",url:"napster://share/song_final_FINAL2.mp3",speed:"56k · ~5 KB/s",load:2200,
  fact:"<b>1999:</b> Napster launched in June 1999 and made MP3 sharing mainstream — one song could take 20+ minutes on dial-up, and anyone picking up the phone killed it.",
- src:["Napster — Wikipedia","https://en.wikipedia.org/wiki/Napster"],mission:"MISSION: finish the download"},
+ src:["Napster — Wikipedia","https://en.wikipedia.org/wiki/Napster"],src2:["RIAA v. Napster — Wikipedia","https://en.wikipedia.org/wiki/A%26M_Records%2C_Inc._v._Napster%2C_Inc."],mission:"MISSION: finish the download"},
 {id:"e2003",yr:"2003",nm:"Forums & away msgs",url:"http://forum.example.net/thread/1337",speed:"DSL 512 kbps",load:1300,
  fact:"<b>2003:</b> Forums and instant messengers ruled. Your away message was a public mood broadcast, and a thread reply could make you a local legend by morning.",
- src:["AOL Instant Messenger — Wikipedia","https://en.wikipedia.org/wiki/AOL_Instant_Messenger"],mission:"MISSION: reply to the thread"},
+ src:["AOL Instant Messenger — Wikipedia","https://en.wikipedia.org/wiki/AOL_Instant_Messenger"],src2:["phpBB — Wikipedia","https://en.wikipedia.org/wiki/PhpBB"],mission:"MISSION: reply to the thread"},
 {id:"e2006",yr:"2006",nm:"Flash & pop-ups",url:"http://free-games.example.com/play.html",speed:"Broadband 2 Mbps",load:900,
  fact:"<b>2006:</b> Flash games filled school computer labs while pop-up ads ambushed every click. Google bought YouTube this year for $1.65 billion.",
- src:["Adobe Flash — Wikipedia","https://en.wikipedia.org/wiki/Adobe_Flash"],mission:"MISSION: close 8 pop-ups"},
+ src:["Adobe Flash — Wikipedia","https://en.wikipedia.org/wiki/Adobe_Flash"],src2:["YouTube acquisition 2006 — Wikipedia","https://en.wikipedia.org/wiki/YouTube"],mission:"MISSION: close 8 pop-ups"},
 {id:"e2009",yr:"2009",nm:"The Like button",url:"http://social.example.com/profile/you",speed:"3G · everywhere",load:700,
  fact:"<b>2009:</b> Facebook introduced the Like button, turning approval into a single click — and the status update into a daily performance.",
- src:["Like button — Wikipedia","https://en.wikipedia.org/wiki/Like_button"],mission:"MISSION: post a status"},
+ src:["Like button — Wikipedia","https://en.wikipedia.org/wiki/Like_button"],src2:["Facebook — Wikipedia","https://en.wikipedia.org/wiki/Facebook"],mission:"MISSION: post a status"},
 {id:"e2012",yr:"2012",nm:"Meme maker",url:"http://memes.example.com/make",speed:"4G LTE",load:500,
  fact:"<b>2012:</b> Image macros with Impact font were the internet's shared language. If you could caption it, you could say anything.",
- src:["Internet meme — Wikipedia","https://en.wikipedia.org/wiki/Internet_meme"],mission:"MISSION: make a meme"},
+ src:["Internet meme — Wikipedia","https://en.wikipedia.org/wiki/Internet_meme"],src2:["Impact (typeface) — Wikipedia","https://en.wikipedia.org/wiki/Impact_(typeface)"],mission:"MISSION: make a meme"},
 {id:"e2016",yr:"2016",nm:"The infinite feed",url:"app://feed/for-you",speed:"Wi-Fi · always on",load:350,
  fact:"<b>2016:</b> The feed won. Vine announced its shutdown, Pokémon GO sent millions outside, and scrolling became the default way to be online.",
- src:["Vine (service) — Wikipedia","https://en.wikipedia.org/wiki/Vine_(service)"],mission:"MISSION: scroll 8 posts deep"}
+ src:["Vine (service) — Wikipedia","https://en.wikipedia.org/wiki/Vine_(service)"],src2:["Pokémon GO — Wikipedia","https://en.wikipedia.org/wiki/Pok%C3%A9mon_GO"],mission:"MISSION: scroll 8 posts deep"}
 ];
 function renderRail(){
-  $("#rail").innerHTML=ERAS.map(e=>'<button class="eraBtn'+(current&&current.id===e.id?" on":"")+'" data-era="'+e.id+'"><span class="st">'+(stamps.has(e.id)?"⭐":"☆")+'</span><span class="yr">'+e.yr+'</span><span class="nm">'+e.nm+'</span></button>').join("");
+  $("#rail").innerHTML=ERAS.map(e=>'<button class="eraBtn'+(current&&current.id===e.id?" on":"")+'" data-era="'+e.id+'"><img class="eico" src="assets/icons/'+ERA_ICON[e.id]+'.webp" alt=""><span><span class="yr">'+e.yr+'</span><span class="nm">'+e.nm+'</span></span><span class="st"><img class="'+(stamps.has(e.id)?"":"off")+'" src="assets/icons/starbadge.webp" alt=""></span></button>').join("");
   document.querySelectorAll(".eraBtn").forEach(b=>b.onclick=()=>go(ERAS.find(e=>e.id===b.dataset.era)));
 }
 function go(e){
   cleanups.forEach(fn=>{try{fn();}catch(err){}}); cleanups=[];
   if(current) dwell[current.id]=(dwell[current.id]||0)+(Date.now()-eraStart);
   current=e; eraStart=Date.now(); renderRail();
-  $("#addr").textContent=e.url; $("#speed").textContent="⚡ "+e.speed;
+  $("#addr").textContent=e.url; $("#speed").innerHTML='<img class="ico" src="assets/icons/lightning.webp" alt="" style="width:16px;height:16px"> '+e.speed;
   $("#factText").innerHTML=e.fact+' <a href="'+e.src[1]+'" target="_blank" rel="noopener">Source: '+e.src[0]+'</a>';
   const m=$("#mission"); m.classList.toggle("done",stamps.has(e.id));
-  m.textContent=stamps.has(e.id)?"✓ STAMP EARNED":e.mission;
+  m.textContent=stamps.has(e.id)?"STAMP EARNED":e.mission;
   const fill=$("#loadFill"); fill.style.transition="none"; fill.style.width="0";
-  $("#stage").innerHTML='<div class="era" style="display:flex;align-items:center;justify-content:center;font-family:\'Courier New\',monospace;color:#9aa3c7">⏳ Loading '+e.yr+' at '+e.speed+'…</div>';
+  $("#stage").innerHTML='<div class="era" style="display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;font-family:\'Courier New\',monospace;color:#9aa3c7"><img class="spin" src="assets/icons/cd.webp" alt="" style="width:72px;height:72px">Loading '+e.yr+' at '+e.speed+'…</div>';
   requestAnimationFrame(()=>{fill.style.transition="width "+e.load+"ms linear";fill.style.width="100%";});
   beep(660);
-  setTimeout(()=>{ if(current===e){ RENDER[e.id](); } }, Math.min(e.load,1400));
+  setTimeout(()=>{ if(current===e){ RENDER[e.id]();
+    if(G)G.from("#stage .era",{x:46,opacity:0,duration:.5,ease:"power3.out"});
+  } }, Math.min(e.load,1400));
 }
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const RENDER={
 e1995(){
   let count=13337;
   $("#stage").innerHTML=`<div class="era e1995">
-    <div style="font-size:30px">🚧 🔨 🚧</div>
+    <div><img src="assets/icons/floppy.webp" alt="" style="width:64px;height:64px;object-fit:contain"></div>
     <h2>~*~ Welcome to my homepage!! ~*~</h2>
     <p>Hi!!! I'm xX_WebMaster_Xx. This page is <b>UNDER CONSTRUCTION</b> forever.<br>Best viewed at 800×600. Please sign my guestbook!!</p>
     <div class="rainbow"></div>
     <p>You are visitor number<br><span class="counter" id="hitCounter">0013337</span></p>
     <div class="gbook" id="gbook">
-      <b>📖 Guestbook</b>
+      <b><img class="ico" src="assets/icons/guestbook.webp" alt=""> Guestbook</b>
       <div><b>sk8erboi99:</b> cool page!!! sign mine back</div>
       <div><b>mom:</b> dinner is ready. get off the computer.</div>
     </div>
     <input type="text" id="gbName" placeholder="Your cool username" maxlength="24">
     <input type="text" id="gbMsg" placeholder="Say something nice…" maxlength="80">
     <button id="gbBtn" style="background:#c0c0c0;color:#000;border:2px outset #fff;border-radius:2px">Sign Guestbook</button>
-    <p style="margin-top:14px;font-size:13px">← <u>Prev</u> | <u>Random</u> | <u>Next</u> → &nbsp;·&nbsp; This page is part of the <b>SiliconValley WebRing</b></p>
+    <p style="margin-top:14px;font-size:13px"><u>Prev</u> | <u>Random</u> | <u>Next</u> &nbsp;·&nbsp; This page is part of the <b>SiliconValley WebRing</b></p>
   </div>`;
   $("#gbBtn").onclick=()=>{
     const n=$("#gbName").value.trim()||"anonymous_surfer", msg=$("#gbMsg").value.trim()||"great site!!";
     const d=document.createElement("div"); d.innerHTML="<b>"+esc(n)+":</b> "+esc(msg);
-    $("#gbook").appendChild(d); count++; $("#hitCounter").textContent=String(count).padStart(7,"0");
+    $("#gbook").appendChild(d); if(G)G.from(d,{opacity:0,y:10,duration:.45,ease:"power2.out"}); count++; $("#hitCounter").textContent=String(count).padStart(7,"0");
     award("e1995");
   };
 },
 e1999(){
   $("#stage").innerHTML=`<div class="era e1999"><div class="win">
-    <div class="winbar"><span>🎵 File Sharing — Download Manager</span><span>_ □ ✕</span></div>
+    <div class="winbar"><span><img class="ico" src="assets/icons/cd.webp" alt=""> File Sharing — Download Manager</span><span>_ — ×</span></div>
     <div class="winbody">
       <h2 style="font-size:19px">song_final_FINAL2.mp3</h2>
       <p class="mono" id="dlStat">3.50 MB · from user: mp3king_1999 · 0.0%</p>
       <div class="pbar"><i id="dlBar"></i></div>
       <p class="mono" id="dlEta">Speed: 5.1 KB/s · Time remaining: ~11 min (accelerated for your sanity)</p>
       <div id="dlAlert"></div>
-      <button id="dlBtn">▶ Start download</button>
-      <p style="font-size:12.5px;color:#555;margin-top:12px">⚠ Warning: if anyone picks up the phone, the connection drops. Do not breathe near the modem.</p>
+      <button id="dlBtn">Start download</button>
+      <p style="font-size:12.5px;color:#555;margin-top:12px">Warning: if anyone picks up the phone, the connection drops. Do not breathe near the modem.</p>
     </div></div></div>`;
   let pct=0, timer=null, momDone=false;
   onLeave(()=>clearInterval(timer));
@@ -283,15 +324,15 @@ e1999(){
     timer=setInterval(()=>{
       pct+=Math.random()*2.4+1.1;
       if(pct>=46&&!momDone){ momDone=true; clearInterval(timer);
-        $("#dlAlert").innerHTML='<div class="alert">📞 <b>CONNECTION LOST!</b> Mom picked up the phone to call your aunt. <button id="momBtn">“MOM. HANG UP. I\'M DOWNLOADING.”</button></div>';
+        $("#dlAlert").innerHTML='<div class="alert"><img class="ico" src="assets/icons/rotary.webp" alt=""> <b>CONNECTION LOST!</b> Mom picked up the phone to call your aunt. <button id="momBtn">“MOM. HANG UP. I\'M DOWNLOADING.”</button></div>';
         tone(440,0,.3,"square",.05); tone(440,.35,.3,"square",.05);
-        $("#momBtn").onclick=()=>{ $("#dlAlert").innerHTML='<div class="alert">✅ Line clear. Resuming… she says dinner in 10.</div>'; btn.disabled=false; btn.textContent="▶ Resume download"; };
+        $("#momBtn").onclick=()=>{ $("#dlAlert").innerHTML='<div class="alert">Line clear. Resuming… she says dinner in 10.</div>'; btn.disabled=false; btn.textContent="Resume download"; };
         return;
       }
       if(pct>=100){ pct=100; clearInterval(timer);
-        $("#dlStat").textContent="3.50 MB · COMPLETE ✓ · now burn it to a CD-R (one shot, no mistakes)";
+        $("#dlStat").textContent="3.50 MB · COMPLETE · now burn it to a CD-R (one shot, no mistakes)";
         $("#dlEta").textContent="Total time: one entire evening. Worth it.";
-        btn.textContent="✓ Downloaded"; award("e1999");
+        btn.textContent="Downloaded"; award("e1999");
       }
       $("#dlBar").style.width=pct+"%";
       if(pct<100)$("#dlStat").textContent="3.50 MB · from user: mp3king_1999 · "+pct.toFixed(1)+"%";
@@ -300,7 +341,7 @@ e1999(){
 },
 e2003(){
   $("#stage").innerHTML=`<div class="era e2003">
-    <h2 style="text-align:center;font-size:20px">💬 The Forum — General Discussion</h2>
+    <h2 style="text-align:center;font-size:20px"><img class="ico" src="assets/icons/speech.webp" alt="" style="width:30px;height:30px"> The Forum — General Discussion</h2>
     <p style="text-align:center;color:#5a6b7a;font-size:13px;margin-bottom:14px">Thread: <b>“dial-up vs DSL — is DSL worth it??”</b> · 1,337 replies · sticky</p>
     <div class="thread" id="thread">
       <div class="post"><div class="ava" style="background:#205a9c">D</div><div><span class="who">DSL_Dan</span> <span class="when">· 2003 · 4,201 posts</span><br>Got DSL last week. Pages load INSTANTLY. I downloaded a whole album during lunch. The future is here.</div></div>
@@ -317,16 +358,16 @@ e2003(){
     const t=$("#replyText").value.trim()||"first!! great thread";
     const d=document.createElement("div"); d.className="post";
     d.innerHTML='<div class="ava" style="background:#6a3df0">U</div><div><span class="who">you</span> <span class="when">· just now · 1 post</span><br>'+esc(t)+'</div>';
-    $("#thread").appendChild(d); $("#replyText").value=""; award("e2003");
+    $("#thread").appendChild(d); if(G)G.from(d,{opacity:0,x:-18,duration:.45,ease:"power2.out"}); $("#replyText").value=""; award("e2003");
   };
 },
 e2006(){
   $("#stage").innerHTML=`<div class="era e2006">
-    <h2 style="font-size:clamp(24px,5vw,36px);text-shadow:2px 2px #0006">🎮 FREE FLASH GAMES!!!</h2>
-    <p>Click the ✕ to close pop-ups. Close <b>8</b> before time runs out. Do NOT click “YOU WON”.</p>
+    <h2 style="font-size:clamp(24px,5vw,36px);text-shadow:2px 2px #0006"><img src="assets/icons/controller.webp" alt="" style="width:52px;height:52px;object-fit:contain;vertical-align:-12px"> FREE FLASH GAMES!!!</h2>
+    <p>Click the × to close pop-ups. Close <b>8</b> before time runs out. Do NOT click “YOU WON”.</p>
     <p class="mono" id="popStat" style="margin-top:8px">Closed: 0/8 · Time: 20s</p>
     <div id="arena"></div>
-    <button class="big" id="popStart">▶ PLAY</button>
+    <button class="big" id="popStart">PLAY</button>
   </div>`;
   const arena=$("#arena"); let closed=0,time=20,spawnT=null,clockT=null,playing=false;
   onLeave(()=>{playing=false;clearInterval(spawnT);clearInterval(clockT);});
@@ -336,18 +377,18 @@ e2006(){
     const p=document.createElement("div"); p.className="pop";
     p.style.left=Math.random()*Math.max(10,arena.clientWidth-160)+"px";
     p.style.top=Math.random()*220+"px";
-    p.innerHTML='<div class="pb"><span>AD</span><span class="x" style="cursor:pointer;padding:0 4px">✕</span></div><div class="pc">'+ads[Math.floor(Math.random()*ads.length)]+'</div>';
+    p.innerHTML='<div class="pb"><span>AD</span><span class="x" style="cursor:pointer;padding:0 4px">×</span></div><div class="pc">'+ads[Math.floor(Math.random()*ads.length)]+'</div>';
     p.querySelector(".x").onclick=ev=>{ev.stopPropagation();if(p.dataset.done)return;p.dataset.done=1;p.remove();closed++;beep(1200);
       $("#popStat").textContent="Closed: "+closed+"/8 · Time: "+time+"s";
       if(closed>=8){end(true);}};
     p.onclick=()=>{tone(200,0,.2,"sawtooth",.05);p.querySelector(".pc").textContent="Nice try. That was the ad.";};
-    arena.appendChild(p);
+    arena.appendChild(p); if(G)G.from(p,{scale:0,rotation:-8,duration:.45,ease:"back.out(2.2)"});
     setTimeout(()=>{if(p.parentNode)p.remove();},2600);
   }
   function end(won){
     playing=false; clearInterval(spawnT); clearInterval(clockT);
-    $("#popStat").textContent=won?"🏆 Pop-up survivor! The game can finally load.":"⏰ The pop-ups win this round. Classic 2006.";
-    $("#popStart").disabled=false; $("#popStart").textContent="▶ PLAY AGAIN";
+    $("#popStat").textContent=won?"Pop-up survivor! The game can finally load.":"The pop-ups win this round. Classic 2006.";
+    $("#popStart").disabled=false; $("#popStart").textContent="PLAY AGAIN";
     if(won)award("e2006");
   }
   $("#popStart").onclick=()=>{
@@ -366,45 +407,46 @@ e2009(){
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <input type="text" id="statusText" placeholder="What's on your mind?" maxlength="100" style="flex:1;min-width:200px">
         <button id="statusBtn" style="background:#3b5998;color:#fff;border:none">Share</button>
-        <button id="pokeBtn">👉 Poke</button>
+        <button id="pokeBtn"><img class="ico" src="assets/icons/thumbsup.webp" alt=""> Poke</button>
       </div>
       <div id="statusFeed"></div>
       <div class="feeditem"><b>Your cousin</b> is now friends with <b>everyone you know</b>. <span class="like" data-like>Like</span> · <span class="likeCount">3</span> people like this.</div>
       <div class="feeditem"><b>Farm friend</b> sent you a request: <i>“Please water my crops, they die in 4 hours.”</i></div>
     </div></div></div>`;
   document.querySelectorAll("[data-like]").forEach(el=>el.onclick=()=>{
-    const c=el.parentElement.querySelector(".likeCount"); c.textContent=+c.textContent+1; el.textContent="Liked ✓"; beep(990);
+    const c=el.parentElement.querySelector(".likeCount"); c.textContent=+c.textContent+1; el.textContent="Liked"; beep(990);
   });
-  $("#pokeBtn").onclick=()=>{beep(740);$("#pokeBtn").textContent="👉 Poked back!";};
+  $("#pokeBtn").onclick=()=>{beep(740);$("#pokeBtn").textContent="Poked back!";};
   $("#statusBtn").onclick=()=>{
     const t=$("#statusText").value.trim()||"is thinking about how good this status is";
     const d=document.createElement("div"); d.className="feeditem";
     d.innerHTML="<b>You</b> "+esc(t)+' <span class="like">Like</span> · <span class="likeCount">0</span> people like this.';
     const lk=d.querySelector(".like");
-    lk.onclick=()=>{const c=d.querySelector(".likeCount");c.textContent=+c.textContent+1;lk.textContent="Liked ✓";beep(990);};
-    $("#statusFeed").prepend(d); $("#statusText").value=""; award("e2009");
+    lk.onclick=()=>{const c=d.querySelector(".likeCount");c.textContent=+c.textContent+1;lk.textContent="Liked";beep(990);};
+    $("#statusFeed").prepend(d); if(G)G.from(d,{opacity:0,y:-12,duration:.45,ease:"power2.out"}); $("#statusText").value=""; award("e2009");
   };
 },
 e2012(){
   $("#stage").innerHTML=`<div class="era e2012">
-    <h2 style="font-size:26px">😂 MEME MAKER 3000</h2>
+    <h2 style="font-size:26px"><img src="assets/icons/laughing.webp" alt="" style="width:46px;height:46px;object-fit:contain;vertical-align:-12px"> MEME MAKER 3000</h2>
     <p style="color:#c7d2e0;margin-bottom:14px">Impact font. White text. Black outline. The universal language of 2012.</p>
     <canvas id="memeCanvas" width="600" height="450"></canvas>
     <div class="memeCtl">
       <input type="text" id="memeTop" placeholder="TOP TEXT" maxlength="34" value="ONE DOES NOT SIMPLY">
       <input type="text" id="memeBot" placeholder="BOTTOM TEXT" maxlength="34" value="LOG OFF">
       <button id="memeBtn">Render meme</button>
-      <button id="memeDl">⬇ Download</button>
+      <button id="memeDl">Download</button>
     </div>
   </div>`;
   const cv=$("#memeCanvas"),x=cv.getContext("2d");
+  const memeImg=new Image(); memeImg.src="assets/icons/laughing.webp"; memeImg.onload=()=>draw();
   function draw(){
     const g=x.createLinearGradient(0,0,0,450); g.addColorStop(0,"#2b4a7a"); g.addColorStop(.6,"#e8875a"); g.addColorStop(1,"#f7c873");
     x.fillStyle=g; x.fillRect(0,0,600,450);
     x.fillStyle="#fff3b0"; x.beginPath(); x.arc(470,105,52,0,7); x.fill();
     x.fillStyle="#3d5a45"; x.beginPath(); x.moveTo(0,450); x.lineTo(180,250); x.lineTo(360,450); x.fill();
     x.fillStyle="#2e4636"; x.beginPath(); x.moveTo(240,450); x.lineTo(430,270); x.lineTo(600,450); x.fill();
-    x.font="90px serif"; x.textAlign="center"; x.fillText("🧙",300,330);
+    x.textAlign="center"; if(memeImg.complete&&memeImg.naturalWidth)x.drawImage(memeImg,225,205,150,150);
     x.lineWidth=8; x.strokeStyle="#000"; x.fillStyle="#fff";
     const fit=(t,y)=>{let fs=44;x.font="bold "+fs+"px Impact, 'Arial Black', sans-serif";
       while(x.measureText(t).width>530&&fs>16){fs-=2;x.font="bold "+fs+"px Impact, 'Arial Black', sans-serif";}
@@ -417,15 +459,15 @@ e2012(){
   $("#memeDl").onclick=()=>{draw();const a=document.createElement("a");a.download="rewind-meme.png";a.href=cv.toDataURL("image/png");a.click();award("e2012");};
 },
 e2016(){
-  const posts=[["📸","golden hour, no filter (filter: Valencia)","#f6a55c"],["🐶","he has never done anything wrong, ever","#7ac74f"],["🍜","rating airport ramen so you don't have to","#e4572e"],["🌍","caught them all in my neighborhood","#39d0ff"],["💃","day 47 of posting until I go viral","#ff7ad9"],["📱","POV: your battery is at 1%","#5b2ee5"],["🎧","this song lives in my head rent-free","#29335c"],["🌅","sunrise hike. worth it. (it was not)","#f2c14e"],["🐱","he knocked it off the table. again.","#8d6e63"],["✈️","window seat supremacy","#4a90d9"],["🍕","pineapple discourse, day 900","#d64545"],["🏆","we did it. we scrolled to the end* (*there is no end)","#2e7d32"]];
+  const posts=[["smartphone","golden hour, no filter (filter: Valencia)","#f6a55c"],["laughing","he has never done anything wrong, ever","#7ac74f"],["cd","rating airport ramen so you don't have to","#e4572e"],["globe","caught them all in my neighborhood","#39d0ff"],["thumbsup","day 47 of posting until I go viral","#ff7ad9"],["smartphone","POV: your battery is at 1%","#5b2ee5"],["headphones","this song lives in my head rent-free","#29335c"],["starbadge","sunrise hike. worth it. (it was not)","#f2c14e"],["guestbook","he knocked it off the table. again.","#8d6e63"],["popup","window seat supremacy","#4a90d9"],["speech","pineapple discourse, day 900","#d64545"],["starbadge","we did it. we scrolled to the end* (*there is no end)","#2e7d32"]];
   $("#stage").innerHTML=`<div class="era e2016"><div class="phone">
     <div style="padding:12px 16px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center">
       <b style="font-family:'Courier New',monospace">feed.</b><span class="mono" id="scrollStat">0 posts · 0 min lost</span>
     </div>
-    <div id="feed">${posts.map((p,i)=>'<div class="fpost"><b>user_'+(1000+i*37)+'</b><div class="fimg" style="background:'+p[2]+'">'+p[0]+'</div>'+p[1]+'<br><span style="color:#888">♡ '+(1200+i*431)+' &nbsp; 💬 '+(12+i*7)+'</span></div>').join("")}
+    <div id="feed">${posts.map((p,i)=>'<div class="fpost"><b>user_'+(1000+i*37)+'</b><div class="fimg" style="background:'+p[2]+'"><img src="assets/icons/'+p[0]+'.webp" alt=""></div>'+p[1]+'<br><span style="color:#888"><img class="ico" src="assets/icons/thumbsup.webp" alt="" style="width:16px;height:16px"> '+(1200+i*431)+' &nbsp; <img class="ico" src="assets/icons/speech.webp" alt="" style="width:16px;height:16px"> '+(12+i*7)+'</span></div>').join("")}
       <div class="fpost" style="text-align:center;color:#888">You're all caught up.<br>(You are not. Refresh?)</div>
     </div></div>
-    <p style="text-align:center;margin-top:14px"><button id="grassBtn">🌿 Touch grass</button></p>
+    <p style="text-align:center;margin-top:14px"><button id="grassBtn"><img class="ico" src="assets/icons/globe.webp" alt=""> Touch grass</button></p>
   </div>`;
   const feed=$("#feed"); let seen=0;
   feed.onscroll=()=>{
@@ -433,7 +475,7 @@ e2016(){
     $("#scrollStat").textContent=seen+" posts · "+(seen*4)+" min lost";
     if(seen>=8)award("e2016");
   };
-  $("#grassBtn").onclick=()=>{beep(520);$("#grassBtn").textContent="🌿 Grass touched. The feed misses you already.";};
+  $("#grassBtn").onclick=()=>{beep(520);$("#grassBtn").textContent="Grass touched. The feed misses you already.";};
 }
 };
 function raisedEra(){
@@ -465,8 +507,13 @@ function drawPassport(){
     x.fillStyle=stamps.has(e.id)?"#231a00":"#9aa3c7";
     x.font="bold 26px 'Courier New',monospace"; x.textAlign="center";
     x.fillText(e.yr,cx,cy+2);
-    x.font="20px 'Segoe UI',sans-serif";
-    x.fillText(stamps.has(e.id)?"⭐":"☆",cx,cy+32);
+    x.beginPath();
+    for(let k=0;k<10;k++){const ang=-Math.PI/2+k*Math.PI/5,rad=k%2?7:16;
+      const px2=cx+Math.cos(ang)*rad,py2=cy+22+Math.sin(ang)*rad;
+      k?x.lineTo(px2,py2):x.moveTo(px2,py2);}
+    x.closePath();
+    if(stamps.has(e.id)){x.fillStyle="#b8860b";x.fill();}
+    else{x.strokeStyle="#9aa3c7";x.lineWidth=2;x.stroke();}
   });
   x.textAlign="left"; x.fillStyle="#9aa3c7"; x.font="22px 'Courier New',monospace";
   x.fillText("Built for POIDH Bounty #1585 · poidh.xyz/base/bounty/1585",60,575);
@@ -476,23 +523,25 @@ function openPassport(){
     ?"All 7 stamps collected. You may now log off (you won't)."
     :"Collect all 7 era stamps to complete your passport — currently "+stamps.size+"/7. You can still preview and download it.";
   $("#passportModal").classList.add("open"); drawPassport();
+  if(G)G.fromTo("#passportModal .card",{scale:.82,rotationX:14,opacity:0},{scale:1,rotationX:0,opacity:1,duration:.65,ease:"back.out(1.6)"});
 }
 $("#passportBtn").onclick=openPassport;
 $("#closePassport").onclick=()=>$("#passportModal").classList.remove("open");
 $("#passportName").oninput=drawPassport;
 $("#downloadPassport").onclick=()=>{
-  drawPassport();
+  drawPassport();$("#sharePassport").onclick=async()=>{const t="I collected "+stamps.size+"/7 stamps in REWIND://, the internet nostalgia machine. Dial in: https://poidh-nostalgia-machine.vercel.app";try{if(navigator.share)await navigator.share({title:"REWIND:// Nostalgia Passport",text:t,url:"https://poidh-nostalgia-machine.vercel.app"});else{await navigator.clipboard.writeText(t);$("#sharePassport").textContent="Copied!";}}catch(e){}};
   const a=document.createElement("a"); a.download="nostalgia-passport.png";
   a.href=$("#passportCanvas").toDataURL("image/png"); a.click();
 };
-$("#soundBtn").onclick=()=>{soundOn=!soundOn;$("#soundBtn").textContent=soundOn?"🔊 Sound":"🔇 Muted";if(soundOn)beep(880);};
-$("#sources").innerHTML=ERAS.map(e=>e.yr+': <a href="'+e.src[1]+'" target="_blank" rel="noopener">'+e.src[0]+'</a>').join(" · ");
+$("#soundBtn").onclick=()=>{soundOn=!soundOn;$("#soundBtn").textContent=soundOn?"SOUND ON":"SOUND OFF";if(soundOn)beep(880);};
+$("#sources").innerHTML=ERAS.map(e=>e.yr+': <a href="'+e.src[1]+'" target="_blank" rel="noopener">'+e.src[0]+'</a> + <a href="'+e.src2[1]+'" target="_blank" rel="noopener">'+e.src2[0]+'</a>').join(" · ");
 $("#stampCount").textContent=stamps.size+"/7";
 renderRail(); go(ERAS[0]);
 $("#connectBtn").onclick=()=>{
   const btn=$("#connectBtn"),log=$("#dialLog");
-  btn.disabled=true; btn.textContent="☎ DIALING…"; dialup();
-  const lines=["ATDT 555-1995","RINGING…","CARRIER DETECTED 14400","HANDSHAKE OK ✓","CONNECTED — welcome back."];
+  btn.disabled=true; btn.textContent="DIALING…"; dialup();
+  if(G)G.to(btn,{scale:1.05,duration:.45,yoyo:true,repeat:9,ease:"sine.inOut"});
+  const lines=["ATDT 555-1995","RINGING…","CARRIER DETECTED 14400","HANDSHAKE OK","CONNECTED — welcome back."];
   log.textContent="";
   lines.forEach((l,i)=>setTimeout(()=>{log.textContent+=l+"\n";},500+i*950));
   setTimeout(()=>{$("#intro").style.display="none";
