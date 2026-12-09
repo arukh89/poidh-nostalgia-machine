@@ -7,7 +7,7 @@
 <meta name="description" content="Dial into 7 eras of internet history, do what people actually did there, collect stamps and earn your Nostalgia Passport. Built for POIDH Bounty #1585.">
 <meta property="og:title" content="REWIND:// — The Internet Nostalgia Machine">
 <meta property="og:description" content="A playable time machine through 1995-2016. Built for POIDH Bounty #1585 'Build an internet nostalgia machine'.">
-<meta property="og:image" content="og.png">
+<meta property="og:image" content="https://poidh-nostalgia-machine.vercel.app/og.png">
 <meta property="og:type" content="website">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -63,7 +63,8 @@ input[type=text]{padding:9px 11px;border-radius:8px;border:1px solid #888;font-s
 .rainbow{height:8px;background:linear-gradient(90deg,red,orange,yellow,green,blue,violet);margin:14px auto;max-width:520px}
 .counter{display:inline-block;background:#000;color:#0f0;font-family:"Courier New",monospace;padding:4px 12px;letter-spacing:4px;border:2px inset #888}
 .gbook{max-width:520px;margin:16px auto;background:#ffffcc;color:#222;border:3px ridge #c0c0c0;padding:16px;text-align:left;font-family:Georgia,serif}
-.gbook div{border-bottom:1px dashed #999;padding:7px 0;font-size:14px}
+.gbook div{border-bottom:1px dashed #999;padding:7px 0;font-size:14px;overflow-wrap:anywhere}
+.post,.feeditem{overflow-wrap:anywhere}
 .e1999{background:linear-gradient(180deg,#3a6ea5,#24425f);color:#fff;font-family:Tahoma,Verdana,sans-serif}
 .win{background:#ece9d8;color:#111;border-radius:10px 10px 6px 6px;overflow:hidden;max-width:640px;margin:0 auto;box-shadow:6px 6px 0 #0006}
 .winbar{background:linear-gradient(90deg,#0058e6,#3a93ff);color:#fff;padding:8px 12px;font-weight:bold;font-size:14px;display:flex;justify-content:space-between}
@@ -116,7 +117,7 @@ Press CONNECT to dial 1995.</div>
   </div>
 </div>
 
-<div class="wrap">
+<div class="wrap" id="wrap" inert>
   <header>
     <div>
       <div class="logo">REWIND<span>://</span></div>
@@ -153,7 +154,7 @@ Press CONNECT to dial 1995.</div>
   </footer>
 </div>
 
-<div class="modal" id="passportModal">
+<div class="modal" id="passportModal" inert>
   <div class="card">
     <h1 style="font-size:26px">🛂 Nostalgia Passport</h1>
     <p id="passportHint"></p>
@@ -183,9 +184,13 @@ function dialup(){
   tone(1200,4.75,.35,"sine",.05); tone(2400,4.75,.35,"sine",.03);
 }
 const stamps=new Set(); const dwell={}; let current=null, eraStart=Date.now();
+try{JSON.parse(localStorage.getItem("rewind-stamps")||"[]").forEach(id=>stamps.add(id));}catch(e){}
+let cleanups=[]; function onLeave(fn){cleanups.push(fn);}
 function award(id){
   if(stamps.has(id))return; stamps.add(id); fanfare();
-  $("#stampCount").textContent=stamps.size+"/7";
+  try{localStorage.setItem("rewind-stamps",JSON.stringify([...stamps]));}catch(e){}
+  [...stamps].forEach(id=>{if(!ERAS.some(e=>e.id===id))stamps.delete(id);});
+$("#stampCount").textContent=stamps.size+"/7";
   const m=$("#mission"); m.textContent="✓ STAMP EARNED — "+stamps.size+"/7"; m.classList.add("done");
   renderRail();
   if(stamps.size===7) setTimeout(openPassport,700);
@@ -218,6 +223,7 @@ function renderRail(){
   document.querySelectorAll(".eraBtn").forEach(b=>b.onclick=()=>go(ERAS.find(e=>e.id===b.dataset.era)));
 }
 function go(e){
+  cleanups.forEach(fn=>{try{fn();}catch(err){}}); cleanups=[];
   if(current) dwell[current.id]=(dwell[current.id]||0)+(Date.now()-eraStart);
   current=e; eraStart=Date.now(); renderRail();
   $("#addr").textContent=e.url; $("#speed").textContent="⚡ "+e.speed;
@@ -270,6 +276,7 @@ e1999(){
       <p style="font-size:12.5px;color:#555;margin-top:12px">⚠ Warning: if anyone picks up the phone, the connection drops. Do not breathe near the modem.</p>
     </div></div></div>`;
   let pct=0, timer=null, momDone=false;
+  onLeave(()=>clearInterval(timer));
   const btn=$("#dlBtn");
   btn.onclick=()=>{
     btn.disabled=true; btn.textContent="Downloading…";
@@ -322,6 +329,7 @@ e2006(){
     <button class="big" id="popStart">▶ PLAY</button>
   </div>`;
   const arena=$("#arena"); let closed=0,time=20,spawnT=null,clockT=null,playing=false;
+  onLeave(()=>{playing=false;clearInterval(spawnT);clearInterval(clockT);});
   const ads=["YOU WON A PRIZE!!","Hot singles in your area","Your PC is SLOW?","FREE ringtones!!","1,000,000th visitor!","Download more RAM"];
   function spawn(){
     if(!playing)return;
@@ -329,7 +337,7 @@ e2006(){
     p.style.left=Math.random()*Math.max(10,arena.clientWidth-160)+"px";
     p.style.top=Math.random()*220+"px";
     p.innerHTML='<div class="pb"><span>AD</span><span class="x" style="cursor:pointer;padding:0 4px">✕</span></div><div class="pc">'+ads[Math.floor(Math.random()*ads.length)]+'</div>';
-    p.querySelector(".x").onclick=ev=>{ev.stopPropagation();p.remove();closed++;beep(1200);
+    p.querySelector(".x").onclick=ev=>{ev.stopPropagation();if(p.dataset.done)return;p.dataset.done=1;p.remove();closed++;beep(1200);
       $("#popStat").textContent="Closed: "+closed+"/8 · Time: "+time+"s";
       if(closed>=8){end(true);}};
     p.onclick=()=>{tone(200,0,.2,"sawtooth",.05);p.querySelector(".pc").textContent="Nice try. That was the ad.";};
@@ -372,6 +380,8 @@ e2009(){
     const t=$("#statusText").value.trim()||"is thinking about how good this status is";
     const d=document.createElement("div"); d.className="feeditem";
     d.innerHTML="<b>You</b> "+esc(t)+' <span class="like">Like</span> · <span class="likeCount">0</span> people like this.';
+    const lk=d.querySelector(".like");
+    lk.onclick=()=>{const c=d.querySelector(".likeCount");c.textContent=+c.textContent+1;lk.textContent="Liked ✓";beep(990);};
     $("#statusFeed").prepend(d); $("#statusText").value=""; award("e2009");
   };
 },
@@ -395,10 +405,12 @@ e2012(){
     x.fillStyle="#3d5a45"; x.beginPath(); x.moveTo(0,450); x.lineTo(180,250); x.lineTo(360,450); x.fill();
     x.fillStyle="#2e4636"; x.beginPath(); x.moveTo(240,450); x.lineTo(430,270); x.lineTo(600,450); x.fill();
     x.font="90px serif"; x.textAlign="center"; x.fillText("🧙",300,330);
-    x.font="bold 44px Impact, 'Arial Black', sans-serif"; x.lineWidth=8; x.strokeStyle="#000"; x.fillStyle="#fff";
-    const top=($("#memeTop").value||"").toUpperCase(), bot=($("#memeBot").value||"").toUpperCase();
-    x.strokeText(top,300,58); x.fillText(top,300,58);
-    x.strokeText(bot,300,428); x.fillText(bot,300,428);
+    x.lineWidth=8; x.strokeStyle="#000"; x.fillStyle="#fff";
+    const fit=(t,y)=>{let fs=44;x.font="bold "+fs+"px Impact, 'Arial Black', sans-serif";
+      while(x.measureText(t).width>530&&fs>16){fs-=2;x.font="bold "+fs+"px Impact, 'Arial Black', sans-serif";}
+      x.strokeText(t,300,y);x.fillText(t,300,y);};
+    fit(($("#memeTop").value||"").toUpperCase(),58);
+    fit(($("#memeBot").value||"").toUpperCase(),428);
   }
   draw();
   $("#memeBtn").onclick=()=>{draw();award("e2012");};
@@ -425,9 +437,9 @@ e2016(){
 }
 };
 function raisedEra(){
-  if(current)dwell[current.id]=(dwell[current.id]||0)+(Date.now()-eraStart);
   let best=ERAS[0],bt=-1;
-  ERAS.forEach(e=>{const t=dwell[e.id]||0; if(t>bt){bt=t;best=e;}});
+  ERAS.forEach(e=>{let t=dwell[e.id]||0; if(current&&e.id===current.id)t+=Date.now()-eraStart;
+    if(t>bt){bt=t;best=e;}});
   return best;
 }
 function drawPassport(){
@@ -439,7 +451,8 @@ function drawPassport(){
   x.fillText("REWIND:// NOSTALGIA PASSPORT",60,92);
   const name=($("#passportName").value.trim()||"anonymous_surfer");
   const era=raisedEra();
-  x.fillStyle="#fff"; x.font="bold 58px 'Segoe UI',sans-serif";
+  x.fillStyle="#fff"; let nfs=58; x.font="bold "+nfs+"px 'Segoe UI',sans-serif";
+  while(x.measureText(name.slice(0,26)).width>1080&&nfs>20){nfs-=2;x.font="bold "+nfs+"px 'Segoe UI',sans-serif";}
   x.fillText(name.slice(0,26),60,172);
   x.font="30px 'Segoe UI',sans-serif"; x.fillStyle="#c7d2e0";
   x.fillText("Certified survivor of the old internet.",60,222);
@@ -474,6 +487,7 @@ $("#downloadPassport").onclick=()=>{
 };
 $("#soundBtn").onclick=()=>{soundOn=!soundOn;$("#soundBtn").textContent=soundOn?"🔊 Sound":"🔇 Muted";if(soundOn)beep(880);};
 $("#sources").innerHTML=ERAS.map(e=>e.yr+': <a href="'+e.src[1]+'" target="_blank" rel="noopener">'+e.src[0]+'</a>').join(" · ");
+$("#stampCount").textContent=stamps.size+"/7";
 renderRail(); go(ERAS[0]);
 $("#connectBtn").onclick=()=>{
   const btn=$("#connectBtn"),log=$("#dialLog");
@@ -481,7 +495,8 @@ $("#connectBtn").onclick=()=>{
   const lines=["ATDT 555-1995","RINGING…","CARRIER DETECTED 14400","HANDSHAKE OK ✓","CONNECTED — welcome back."];
   log.textContent="";
   lines.forEach((l,i)=>setTimeout(()=>{log.textContent+=l+"\n";},500+i*950));
-  setTimeout(()=>{$("#intro").style.display="none";},500+lines.length*950+400);
+  setTimeout(()=>{$("#intro").style.display="none";
+    $("#wrap").removeAttribute("inert"); $("#passportModal").removeAttribute("inert");},500+lines.length*950+400);
 };
 </script>
 </body>
